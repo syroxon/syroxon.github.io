@@ -67,6 +67,8 @@ image: "/images/trello-vs-asana.jpg"
 <h2>How to test both tools before deciding</h2>
 <p>Use the same pilot project in Trello and Asana. Create ten representative tasks, include two subtasks, add one approval, set a few deadlines and invite the colleagues who will use the system. If your project has dependencies, include at least one task that cannot begin until another task is complete. Use the free tiers where possible, then compare paid-plan requirements against the same workflow.</p>
 <p>Ask each participant to complete three actions without coaching: find their next assignment, update progress and locate the latest decision about a blocked task. Note how many clicks are needed and whether the person can understand the status without asking a manager. Finally, check export options, privacy controls and the way each platform handles inactive users before migrating an existing process.</p>
+<h2>Our take</h2>
+<p><strong>Choose by how your work moves.</strong> If a simple board explains your process, start with Trello; if tasks depend on each other and deadlines chain together, look at Asana. Pilot one real project before moving the whole team.</p>
 <h2>Frequently asked questions</h2>
 <h3>Is Trello easier to use than Asana?</h3>
 <p>Trello's board, list and card structure is often easier to explain for a simple workflow. Asana provides more project structure and different views, which can require additional setup. The easiest tool is the one that matches the team's process and is consistently updated.</p>

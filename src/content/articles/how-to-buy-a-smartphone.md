@@ -3,7 +3,7 @@ title: "How to Buy a Smartphone: Features, Performance, Camera, and Value Explai
 description: "Learn what to look for when buying a smartphone, from software updates and performance to cameras, battery life, storage, 5G, and regional compatibility."
 category: "buying-guides"
 date: "2026-12-25"
-updated: "2026-12-25"
+updated: "2026-12-26"
 faq: [{"q": "How much smartphone storage should I buy?", "a": "It depends on how many apps, photos, videos, games, and offline files you keep. Video creators and frequent travellers often need more local capacity than people who stream most content. Check whether the model supports expandable storage, and remember that cloud storage brings recurring costs and depends on reliable internet access."}, {"q": "Is 5G important when buying a phone?", "a": "It can be useful where your carrier offers compatible 5G coverage and plans, but the benefit depends on local network deployment, signal, device bands, and your usage. A phone that lacks a particular 5G band may not work as expected on a given carrier. Check compatibility with the exact model and your operator."}, {"q": "Are more megapixels always better?", "a": "No. Sensor size, lens quality, stabilisation, processing, autofocus, and lighting all affect image quality. A high-resolution sensor can capture detailed images, but it does not guarantee better low-light photos, skin tones, motion handling, or video."}, {"q": "Should I buy a phone with a higher refresh-rate display?", "a": "A higher refresh rate can make scrolling and supported games feel smoother. It is not essential for every user and may influence power consumption. Compare display quality and battery behaviour rather than treating refresh rate as the single most important specification."}, {"q": "Is a refurbished smartphone worth buying?", "a": "It can be, when the price reflects the device's age and condition and the seller provides a meaningful warranty and return policy. Check battery health, repair history, activation locks, network compatibility, and remaining software support before committing."}]
 image: "/images/how-to-buy-a-smartphone.jpg"
 ---
@@ -105,6 +105,8 @@ image: "/images/how-to-buy-a-smartphone.jpg"
 <li>[ ] The dimensions and weight feel comfortable.</li>
 <li>[ ] I have considered total cost, including case, charger, storage, and repair risks.</li>
 </ul>
+<h2>Our take</h2>
+<p><strong>Software support decides how long a phone stays safe to use.</strong> We would choose a slightly older model with years of updates left over a newer one with a short promise. Check the camera with real photos in low light, not megapixel counts.</p>
 <h2>Frequently asked questions</h2>
 <h3>How much smartphone storage should I buy?</h3>
 <p>It depends on how many apps, photos, videos, games, and offline files you keep. Video creators and frequent travellers often need more local capacity than people who stream most content. Check whether the model supports expandable storage, and remember that cloud storage brings recurring costs and depends on reliable internet access.</p>

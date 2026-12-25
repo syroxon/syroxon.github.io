@@ -77,6 +77,8 @@ image: "/images/wordpress-vs-wix.jpg"
 <p>Write a short requirements list before signing up. Include the number of pages, publishing frequency, user roles, forms, newsletter connection, payment needs, accessibility requirements, analytics, expected traffic and any special integrations. Separate essential features from optional ideas. This prevents a long plugin or app list from becoming the basis of the purchase decision.</p>
 <p>Build a small prototype on each platform. Create a homepage, an article or service page, a contact form and a mobile layout. Test the editor with a colleague who will maintain the site. Then review URL control, metadata settings, image handling, backups or export options and support. For WordPress, ask the host who is responsible for updates and recovery. For Wix, check the plan requirements for the features you selected.</p>
 <p>Before launching, set up analytics and search tools, create redirects for any replaced URLs and test all forms. Check the live pages on mobile and desktop. Keep a backup of original text, images, logos and brand files. These steps make a later redesign or migration more manageable whichever platform you choose.</p>
+<h2>Our take</h2>
+<p><strong>The real question is who will maintain the site.</strong> Wix fits owners who want the platform handled; WordPress fits those who want control and will look after updates. Plan how you would move your content before you build it.</p>
 <h2>Frequently asked questions</h2>
 <h3>Is WordPress free?</h3>
 <p>The WordPress.org software is free and open source. A public self-hosted website still needs hosting and usually a domain, and may require paid themes, plugins or maintenance services.</p>

@@ -67,6 +67,8 @@ image: "/images/best-ai-research-tools.jpg"
 <h2>Final verdict</h2>
 <p>Choose Perplexity or Gemini Deep Research when your project depends on exploring current web information and organizing a multi-step investigation. Consider Elicit or Consensus when the question is rooted in scientific and academic literature. Use Gemini Notebook (formerly NotebookLM) when you need to work closely with a defined set of documents. Many researchers will benefit from combining two tools rather than expecting one product to handle discovery, screening, synthesis, and final verification equally well.</p>
 <p>Whatever you choose, keep a record of the sources, verify key claims in the originals, and explain uncertainty honestly. AI can make research more efficient, but it cannot take responsibility for the conclusions you publish or act on.</p>
+<h2>Our take</h2>
+<p><strong>Treat AI answers as leads, not evidence.</strong> Open the cited source and confirm that it supports the claim. Use academic tools for research questions and web tools for current ones.</p>
 <h2>Frequently asked questions</h2>
 <h3>What is the best AI research tool?</h3>
 <p>There is no universal winner. Perplexity and Gemini Deep Research are useful for web-based investigations, while Elicit and Consensus focus on academic literature. Gemini Notebook is useful when you want to analyze a selected group of documents. Match the tool to the evidence you need.</p>

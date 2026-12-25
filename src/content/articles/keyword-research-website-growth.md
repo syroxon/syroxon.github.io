@@ -3,7 +3,7 @@ title: "Keyword Research: Finding the Right Keywords for Website Growth"
 description: "Learn how to research keywords, understand search intent, evaluate opportunities, and build a practical keyword map for your website."
 category: "seo-digital-marketing"
 date: "2026-12-25"
-updated: "2026-12-25"
+updated: "2026-12-26"
 faq: [{"q": "How many keywords should one article target?", "a": "Choose one clear primary topic and naturally cover closely related questions that support the same intent. There is no required number of secondary keywords. The article should read naturally and fully answer its subject."}, {"q": "Can keyword research be done for free?", "a": "Yes. Search suggestions, Search Console, reader questions, and free versions of some tools can provide useful starting points. Paid tools may help with larger datasets and competitor analysis, but they are not essential for every small website."}, {"q": "What are long-tail keywords?", "a": "Long-tail keywords are more specific search phrases, often with clearer intent. They may have lower individual search volume, but they can reveal a precise problem or audience need. Their competitiveness and value still need to be evaluated."}, {"q": "What is keyword cannibalization?", "a": "It is a label for cases where multiple pages compete for substantially similar search intent in a way that weakens the site's organization or performance. Check actual query and URL data before merging pages; overlap alone does not prove a problem."}, {"q": "How often should a keyword map be updated?", "a": "Review it as part of editorial planning and when existing pages show new opportunities or declining relevance. Update sooner when products, services, or search behavior change materially."}]
 image: "/images/keyword-research-website-growth.jpg"
 ---
@@ -106,6 +106,8 @@ image: "/images/keyword-research-website-growth.jpg"
 <p>Specific phrases can be valuable, but each does not need a separate URL. When several queries express the same intent, address them together. Separate pages are appropriate when the reader's task, format, or required depth is meaningfully different.</p>
 <h3>Failing to revisit the research</h3>
 <p>Audience language, products, search features, and market conditions change. Treat the keyword map as a working editorial document. Review it when planning a new batch of content and when performance data reveals a change in reader behavior.</p>
+<h2>Our take</h2>
+<p><strong>A small, specific query you can answer well is worth more than a broad one you cannot compete for.</strong> Read the current results to understand intent. Assign one main topic to each page.</p>
 <h2>Frequently asked questions</h2>
 <h3>How many keywords should one article target?</h3>
 <p>Choose one clear primary topic and naturally cover closely related questions that support the same intent. There is no required number of secondary keywords. The article should read naturally and fully answer its subject.</p>

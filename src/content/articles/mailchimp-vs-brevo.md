@@ -78,6 +78,8 @@ image: "/images/mailchimp-vs-brevo.jpg"
 <h2>How to test both platforms before migrating</h2>
 <p>Build the same test campaign in each system. Import a small set of contacts who have consented to receive the test, create a reusable template, add a signup form and configure a welcome automation. Send tests to several inbox providers and verify the appearance on mobile. Inspect link tracking, bounce handling and unsubscribe behavior.</p>
 <p>Then calculate a typical month of use: newsletter sends, automated messages, transactional messages and any SMS volume. Enter your contact count and send schedule into each provider's current pricing calculator. Finally, export the test contact data and check whether you can retrieve the fields needed to move in the future. Do not migrate an entire production list until consent records, suppression lists and integrations have been reviewed.</p>
+<h2>Our take</h2>
+<p><strong>Count your contacts and monthly sends before looking at features.</strong> A large list that you email rarely may suit Brevo better; a small list can start on either. Remember that a daily sending cap can delay a campaign.</p>
 <h2>Frequently asked questions</h2>
 <h3>Is Brevo cheaper than Mailchimp?</h3>
 <p>It depends on the number of contacts, monthly sends, required features and add-ons. Brevo's tiers combine send volume and stored contacts, while Mailchimp's pricing depends on contacts and plan. Compare the same workload in both pricing tools.</p>
