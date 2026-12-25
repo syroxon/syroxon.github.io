@@ -11,13 +11,14 @@ const t = { ga4: s.ga4, clarity: s.clarity, ads: s.adsEnabled ? s.adsenseClient 
 <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}>
 <meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:type" content={type}><meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'}>{image && <meta property="og:image" content={abs(image)}>}
 {s.gscVerification && <meta name="google-site-verification" content={s.gscVerification}>}
+{s.adsenseClient && <meta name="google-adsense-account" content={s.adsenseClient}>}
 {s.bingVerification && <meta name="msvalidate.01" content={s.bingVerification}>}
 <link rel="alternate" type="application/rss+xml" href="/rss.xml">
 <script type="application/ld+json" is:inline set:html={ld}></script>
 </head><body>
 <header class="top"><div class="bar"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36">{s.siteName}</a><nav>{Object.entries(categories).map(([k, [n]]) => <a href={`/category/${k}/`} aria-current={Astro.url.pathname.startsWith(`/category/${k}`) ? 'page' : undefined}>{n}</a>)}</nav></div></header>
 <main><slot /></main>
-<footer><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/disclosure/">Disclosure</a></footer>
+<footer><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/cookies/">Cookies</a><a href="/terms/">Terms</a><a href="/editorial-policy/">Editorial policy</a><a href="/disclosure/">Disclosure</a></footer>
 <div id="consent" hidden>We use cookies for analytics and ads. <button data-v="yes">Accept</button> <button data-v="no">Decline</button></div>
 <script is:inline define:vars={{ t }}>
 const add = (src) => { const e = document.createElement('script'); e.async = true; e.src = src; e.crossOrigin = 'anonymous'; document.head.append(e); };
