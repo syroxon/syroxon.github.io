@@ -15,7 +15,7 @@ const body = (a.rendered?.html ?? '').replace(/<a href="(https?:\/\/[^"]+)"/g, (
 });
 const url = abs(`/${a.id}/`);
 const schema = [
-  { '@type': 'BlogPosting', headline: d.title, ...(d.image ? { image: abs(d.image) } : {}), description: d.description, datePublished: d.date.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: url, author: { '@type': 'Organization', name: s.author, url: abs('/about/') }, publisher: { '@id': abs('/#org') } },
+  { '@type': 'BlogPosting', headline: d.title, ...(d.image ? { image: abs(d.image) } : {}), description: d.description, datePublished: d.date.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: url, author: { '@type': 'Person', name: s.author, url: abs('/about/'), sameAs: ['https://www.amazon.com/author/MerryMote'] }, publisher: { '@id': abs('/#org') } },
   { '@type': 'BreadcrumbList', itemListElement: [['Home', abs('/')], [cat, abs(`/category/${d.category}/`)], [d.title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ...(d.faq.length ? [{ '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [])];
 ---
