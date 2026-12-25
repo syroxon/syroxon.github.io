@@ -1,0 +1,4 @@
+---
+const { items } = Astro.props;
+---
+<ul>{items.map((a) => <li><a href={`/${a.id}/`}>{a.data.title}</a><br><small>{a.data.description}</small></li>)}</ul>

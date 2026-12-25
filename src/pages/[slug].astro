@@ -1,0 +1,30 @@
+---
+import Base from '../layouts/Base.astro'; import List from '../layouts/List.astro';
+import { getCollection } from 'astro:content';
+import { settings as s, categories, abs } from '../data/site';
+export async function getStaticPaths() {
+  const all = await getCollection('articles');
+  return all.map((a) => ({ params: { slug: a.id }, props: { a, related: all.filter((b) => b.id !== a.id && b.data.category === a.data.category).slice(0, 3) } }));
+}
+const { a, related } = Astro.props; const d = a.data; const cat = categories[d.category][0];
+let hasAff = false;
+const body = (a.rendered?.html ?? '').replace(/<a href="(https?:\/\/[^"]+)"/g, (m, href) => {
+  const host = new URL(href).hostname;
+  const f = s.affiliates.find((f) => f.enabled && f.url && (host === f.domain || host.endsWith('.' + f.domain)));
+  if (!f) return m; hasAff = true; return `<a rel="sponsored nofollow noopener" href="${f.url.replace(/"/g, '%22')}"`;
+});
+const url = abs(`/${a.id}/`);
+const schema = [
+  { '@type': 'BlogPosting', headline: d.title, description: d.description, datePublished: d.date.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: url, author: { '@type': 'Organization', name: s.author, url: abs('/about/') }, publisher: { '@id': abs('/#org') } },
+  { '@type': 'BreadcrumbList', itemListElement: [['Home', abs('/')], [cat, abs(`/category/${d.category}/`)], [d.title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
+  ...(d.faq.length ? [{ '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [])];
+---
+<Base title={d.title} description={d.description} schema={schema} type="article">
+<p class="note"><a href={`/category/${d.category}/`}>{cat}</a></p><h1>{d.title}</h1>
+<p><small>By {s.author}. Updated <time datetime={d.updated.toISOString()}>{d.updated.toISOString().slice(0, 10)}</time></small></p>
+{hasAff && <p class="note">This article contains affiliate links. We may earn a commission at no extra cost to you.</p>}
+{s.adsEnabled && <Fragment set:html={s.adTop} />}
+<article set:html={body} />
+{s.adsEnabled && <Fragment set:html={s.adBottom} />}
+<h2>Related guides</h2><List items={related} />
+</Base>

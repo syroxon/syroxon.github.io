@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro'; import List from '../../layouts/List.astro';
+import { getCollection } from 'astro:content';
+import { categories } from '../../data/site';
+export const getStaticPaths = () => Object.keys(categories).map((cat) => ({ params: { cat } }));
+const { cat } = Astro.params; const [name, desc] = categories[cat!];
+const items = await getCollection('articles', (a) => a.data.category === cat);
+---
+<Base title={`${name} | Syroxon`} description={desc}><h1>{name}</h1><p>{desc}</p><List items={items} /></Base>

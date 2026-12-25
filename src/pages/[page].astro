@@ -1,0 +1,11 @@
+---
+import Base from '../layouts/Base.astro';
+import { settings as s } from '../data/site';
+export const getStaticPaths = () => Object.entries({
+  about: ['About', 'Syroxon publishes practical technology guides and dates each update.'],
+  contact: ['Contact', 'Questions or corrections? Email us.'],
+  privacy: ['Privacy policy', 'With your consent we use analytics and advertising services (such as Google Analytics, Microsoft Clarity and Google AdSense) that may set cookies. You can decline, or clear your browser storage to choose again. Contact us about your data.'],
+  disclosure: ['Affiliate and advertising disclosure', 'Some pages carry ads or affiliate links. We may earn a commission at no extra cost to you.'] }).map(([page, v]) => ({ params: { page }, props: { v } }));
+const [title, text] = Astro.props.v;
+---
+<Base title={`${title} | ${s.siteName}`} description={text.slice(0, 155)}><h1>{title}</h1><p>{text}</p><p><a href={`mailto:${s.email}`}>{s.email}</a></p></Base>

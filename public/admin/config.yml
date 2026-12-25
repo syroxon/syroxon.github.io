@@ -1,0 +1,207 @@
+{
+ "backend": {
+  "name": "github",
+  "repo": "syroxon/syroxon.github.io",
+  "branch": "main"
+ },
+ "media_folder": "public/images",
+ "public_folder": "/images",
+ "collections": [
+  {
+   "name": "articles",
+   "label": "Articles",
+   "folder": "src/content/articles",
+   "create": true,
+   "format": "frontmatter",
+   "fields": [
+    {
+     "name": "title",
+     "label": "Title",
+     "widget": "string",
+     "required": false
+    },
+    {
+     "name": "description",
+     "label": "Meta description",
+     "widget": "string",
+     "required": false
+    },
+    {
+     "name": "category",
+     "label": "Category",
+     "widget": "select",
+     "required": false,
+     "options": [
+      "technology-guides",
+      "buying-guides",
+      "software-comparisons",
+      "seo-digital-marketing",
+      "ai-tools"
+     ]
+    },
+    {
+     "name": "date",
+     "label": "Published",
+     "widget": "datetime",
+     "required": false,
+     "format": "YYYY-MM-DD",
+     "time_format": false
+    },
+    {
+     "name": "updated",
+     "label": "Last updated",
+     "widget": "datetime",
+     "required": false,
+     "format": "YYYY-MM-DD",
+     "time_format": false
+    },
+    {
+     "name": "faq",
+     "label": "FAQ",
+     "widget": "list",
+     "required": false,
+     "fields": [
+      {
+       "name": "q",
+       "label": "Question",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "a",
+       "label": "Answer",
+       "widget": "text",
+       "required": false
+      }
+     ]
+    },
+    {
+     "name": "body",
+     "label": "Content (HTML)",
+     "widget": "code",
+     "required": false,
+     "default_language": "html",
+     "allow_language_selection": false,
+     "output_code_only": true
+    }
+   ]
+  },
+  {
+   "name": "settings",
+   "label": "Settings",
+   "files": [
+    {
+     "name": "site",
+     "label": "Ads, affiliates and search tools",
+     "file": "src/data/settings.json",
+     "fields": [
+      {
+       "name": "siteName",
+       "label": "Site name",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "siteUrl",
+       "label": "Site URL",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "email",
+       "label": "Email",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "author",
+       "label": "Author",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "ga4",
+       "label": "Google Analytics ID",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "gscVerification",
+       "label": "Search Console verification code",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "bingVerification",
+       "label": "Bing Webmaster verification code",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "clarity",
+       "label": "Microsoft Clarity ID",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "indexNowKey",
+       "label": "IndexNow key",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "adsenseClient",
+       "label": "AdSense ID (ca-pub-...)",
+       "widget": "string",
+       "required": false
+      },
+      {
+       "name": "adsEnabled",
+       "label": "Enable ads",
+       "widget": "boolean",
+       "required": false
+      },
+      {
+       "name": "adTop",
+       "label": "Ad code above article",
+       "widget": "text",
+       "required": false
+      },
+      {
+       "name": "adBottom",
+       "label": "Ad code below article",
+       "widget": "text",
+       "required": false
+      },
+      {
+       "name": "affiliates",
+       "label": "Affiliate links",
+       "widget": "list",
+       "required": false,
+       "fields": [
+        {
+         "name": "domain",
+         "label": "Product domain",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "name": "url",
+         "label": "Affiliate URL",
+         "widget": "string",
+         "required": false
+        },
+        {
+         "name": "enabled",
+         "label": "Enabled",
+         "widget": "boolean",
+         "required": false
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

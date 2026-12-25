@@ -1,0 +1,10 @@
+---
+import Base from '../layouts/Base.astro'; import List from '../layouts/List.astro';
+import { getCollection } from 'astro:content';
+import { categories, settings } from '../data/site';
+const all = await getCollection('articles');
+---
+<Base title={`${settings.siteName}: technology, software and SEO guides`} description="Practical technology guides, buying advice, software comparisons, AI tools and SEO.">
+<h1>Technology guides you can act on</h1>
+{Object.entries(categories).map(([k, [n]]) => <section><h2>{n}</h2><List items={all.filter((a) => a.data.category === k)} /></section>)}
+</Base>
