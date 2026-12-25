@@ -15,16 +15,19 @@ const body = (a.rendered?.html ?? '').replace(/<a href="(https?:\/\/[^"]+)"/g, (
 });
 const url = abs(`/${a.id}/`);
 const schema = [
-  { '@type': 'BlogPosting', headline: d.title, description: d.description, datePublished: d.date.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: url, author: { '@type': 'Organization', name: s.author, url: abs('/about/') }, publisher: { '@id': abs('/#org') } },
+  { '@type': 'BlogPosting', headline: d.title, ...(d.image ? { image: abs(d.image) } : {}), description: d.description, datePublished: d.date.toISOString(), dateModified: d.updated.toISOString(), mainEntityOfPage: url, author: { '@type': 'Organization', name: s.author, url: abs('/about/') }, publisher: { '@id': abs('/#org') } },
   { '@type': 'BreadcrumbList', itemListElement: [['Home', abs('/')], [cat, abs(`/category/${d.category}/`)], [d.title, url]].map(([name, item], i) => ({ '@type': 'ListItem', position: i + 1, name, item })) },
   ...(d.faq.length ? [{ '@type': 'FAQPage', mainEntity: d.faq.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) }] : [])];
 ---
-<Base title={d.title} description={d.description} schema={schema} type="article">
+<Base title={d.title} description={d.description} schema={schema} type="article" image={d.image}>
+<div class="post">
 <p class="note"><a href={`/category/${d.category}/`}>{cat}</a></p><h1>{d.title}</h1>
 <p><small>By {s.author}. Updated <time datetime={d.updated.toISOString()}>{d.updated.toISOString().slice(0, 10)}</time></small></p>
 {hasAff && <p class="note">This article contains affiliate links. We may earn a commission at no extra cost to you.</p>}
+{d.image && <img class="cover" src={d.image} alt={d.title} width="1200" height="630">}
 {s.adsEnabled && <Fragment set:html={s.adTop} />}
 <article set:html={body} />
 {s.adsEnabled && <Fragment set:html={s.adBottom} />}
+</div>
 <h2>Related guides</h2><List items={related} />
 </Base>

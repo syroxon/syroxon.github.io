@@ -1,6 +1,6 @@
 ---
 import { settings as s, categories, abs } from '../data/site';
-const { title, description, schema = [], noindex = false, type = 'website' } = Astro.props;
+const { image, title, description, schema = [], noindex = false, type = 'website' } = Astro.props;
 const url = abs(Astro.url.pathname);
 const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', '@id': abs('/#org'), name: s.siteName, url: abs('/'), logo: abs('/favicon.svg') }, ...schema] }).replace(/</g, '\\u003c');
 const t = { ga4: s.ga4, clarity: s.clarity, ads: s.adsEnabled ? s.adsenseClient : '' };
@@ -9,7 +9,7 @@ const t = { ga4: s.ga4, clarity: s.clarity, ads: s.adsEnabled ? s.adsenseClient 
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title><meta name="description" content={description}><link rel="canonical" href={url}><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}>
-<meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:type" content={type}><meta name="twitter:card" content="summary">
+<meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:type" content={type}><meta name="twitter:card" content={image ? 'summary_large_image' : 'summary'}>{image && <meta property="og:image" content={abs(image)}>}
 {s.gscVerification && <meta name="google-site-verification" content={s.gscVerification}>}
 {s.bingVerification && <meta name="msvalidate.01" content={s.bingVerification}>}
 <link rel="alternate" type="application/rss+xml" href="/rss.xml">
@@ -33,12 +33,25 @@ box.onclick = (e) => { const v = e.target.dataset.v; if (!v) return; try { local
 </script>
 </body></html>
 <style is:global>
-body{margin:0;background:#fbfcfd;color:#0f1f3d;font:1.08rem/1.7 Georgia,serif}
-header,main,footer{max-width:46rem;margin:auto;padding:1rem 1.25rem}
-header nav,footer{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font:.9rem system-ui}
-header{border-bottom:3px solid #0f1f3d}.brand{display:inline-flex;align-items:center;gap:.5rem;font:800 1.8rem system-ui;text-decoration:none;color:#0f1f3d}
-h1,h2,h3{font-family:system-ui;line-height:1.25}a{color:#0b756a}
+*{box-sizing:border-box}
+body{margin:0;background:#f6f8fb;color:#0f1f3d;font:1.05rem/1.7 system-ui,sans-serif}
+header,main,footer{max-width:72rem;margin:auto;padding:1.25rem}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem}
+header nav,footer{display:flex;flex-wrap:wrap;gap:.3rem 1.25rem;font-size:.95rem}
+header nav a,footer a{color:#0f1f3d;text-decoration:none}header nav a:hover,footer a:hover{color:#0b756a}
+.brand{display:inline-flex;align-items:center;gap:.5rem;font-weight:800;font-size:1.6rem;text-decoration:none;color:#0f1f3d}
+h1,h2,h3{line-height:1.25}a{color:#0b756a}
+.hero{background:#0f1f3d;color:#fff;border-radius:18px;padding:3rem 1.5rem;text-align:center}.hero h1{margin:0;font-size:clamp(1.8rem,5vw,2.8rem)}.hero p{color:#b9e8e1;margin-bottom:0}
+.sec{display:flex;justify-content:space-between;align-items:baseline;margin:2.5rem 0 1rem}.sec h2{margin:0}
+.cards{display:grid;gap:1.25rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,16rem),1fr))}
+.card{display:flex;flex-direction:column;background:#fff;border:1px solid #dbe2ea;border-radius:14px;overflow:hidden;color:inherit;text-decoration:none;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:0 10px 24px #0f1f3d1f}
+.card img,.ph{width:100%;aspect-ratio:1200/630;object-fit:cover;height:auto}
+.ph{display:grid;place-items:center;background:linear-gradient(135deg,#0f1f3d,#14b8a6);color:#fff;font-weight:700}
+.card h3{font-size:1.05rem;margin:1rem 1rem .4rem}.card p{font-size:.9rem;color:#4a5872;margin:0 1rem 1rem}
+.post{max-width:46rem;margin:auto;font-size:1.1rem}.cover{width:100%;height:auto;border-radius:14px}
 table{display:block;overflow-x:auto;border-collapse:collapse}td,th{border:1px solid #dbe2ea;padding:.5rem;text-align:start}
-li{margin-bottom:.6rem}.note{font:.9rem system-ui;border-inline-start:3px solid #0b756a;padding-inline-start:.8rem}
-#consent{position:fixed;bottom:0;inset-inline:0;background:#0f1f3d;color:#fff;padding:1rem;text-align:center;font:.9rem system-ui}#consent[hidden]{display:none}
+.note{font-size:.9rem;border-inline-start:3px solid #0b756a;padding-inline-start:.8rem}
+footer{border-top:1px solid #dbe2ea;margin-top:3rem}
+#consent{position:fixed;bottom:0;inset-inline:0;background:#0f1f3d;color:#fff;padding:1rem;text-align:center;font-size:.9rem}#consent[hidden]{display:none}
 </style>

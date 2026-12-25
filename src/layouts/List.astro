@@ -1,4 +1,9 @@
 ---
+import { categories } from '../data/site';
 const { items } = Astro.props;
 ---
-<ul>{items.map((a) => <li><a href={`/${a.id}/`}>{a.data.title}</a><br><small>{a.data.description}</small></li>)}</ul>
+<div class="cards">{items.map((a) => (
+<a class="card" href={`/${a.id}/`}>
+  {a.data.image ? <img src={a.data.image} alt="" loading="lazy" width="1200" height="630"> : <span class="ph">{categories[a.data.category][0]}</span>}
+  <h3>{a.data.title}</h3><p>{a.data.description}</p>
+</a>))}</div>

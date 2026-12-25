@@ -40,6 +40,12 @@
      ]
     },
     {
+     "name": "image",
+     "label": "Featured image (1200×630)",
+     "widget": "image",
+     "required": false
+    },
+    {
      "name": "date",
      "label": "Published",
      "widget": "datetime",
