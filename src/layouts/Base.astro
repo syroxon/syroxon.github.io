@@ -2,12 +2,12 @@
 import { settings as s, categories, abs } from '../data/site';
 const { title, description, schema = [], noindex = false, type = 'website' } = Astro.props;
 const url = abs(Astro.url.pathname);
-const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', '@id': abs('/#org'), name: s.siteName, url: abs('/') }, ...schema] }).replace(/</g, '\\u003c');
+const ld = JSON.stringify({ '@context': 'https://schema.org', '@graph': [{ '@type': 'Organization', '@id': abs('/#org'), name: s.siteName, url: abs('/'), logo: abs('/favicon.svg') }, ...schema] }).replace(/</g, '\\u003c');
 const t = { ga4: s.ga4, clarity: s.clarity, ads: s.adsEnabled ? s.adsenseClient : '' };
 ---
 <!doctype html><html lang="en"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title><meta name="description" content={description}><link rel="canonical" href={url}>
+<title>{title}</title><meta name="description" content={description}><link rel="canonical" href={url}><link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <meta name="robots" content={noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large,max-snippet:-1'}>
 <meta property="og:title" content={title}><meta property="og:description" content={description}><meta property="og:url" content={url}><meta property="og:type" content={type}><meta name="twitter:card" content="summary">
 {s.gscVerification && <meta name="google-site-verification" content={s.gscVerification}>}
@@ -15,7 +15,7 @@ const t = { ga4: s.ga4, clarity: s.clarity, ads: s.adsEnabled ? s.adsenseClient 
 <link rel="alternate" type="application/rss+xml" href="/rss.xml">
 <script type="application/ld+json" is:inline set:html={ld}></script>
 </head><body>
-<header><a class="brand" href="/">{s.siteName}</a><nav>{Object.entries(categories).map(([k, [n]]) => <a href={`/category/${k}/`}>{n}</a>)}</nav></header>
+<header><a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36">{s.siteName}</a><nav>{Object.entries(categories).map(([k, [n]]) => <a href={`/category/${k}/`}>{n}</a>)}</nav></header>
 <main><slot /></main>
 <footer><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/disclosure/">Disclosure</a></footer>
 <div id="consent" hidden>We use cookies for analytics and ads. <button data-v="yes">Accept</button> <button data-v="no">Decline</button></div>
@@ -36,7 +36,7 @@ box.onclick = (e) => { const v = e.target.dataset.v; if (!v) return; try { local
 body{margin:0;background:#fbfcfd;color:#0f1f3d;font:1.08rem/1.7 Georgia,serif}
 header,main,footer{max-width:46rem;margin:auto;padding:1rem 1.25rem}
 header nav,footer{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font:.9rem system-ui}
-header{border-bottom:3px solid #0f1f3d}.brand{font:800 1.8rem system-ui;text-decoration:none;color:#0f1f3d}
+header{border-bottom:3px solid #0f1f3d}.brand{display:inline-flex;align-items:center;gap:.5rem;font:800 1.8rem system-ui;text-decoration:none;color:#0f1f3d}
 h1,h2,h3{font-family:system-ui;line-height:1.25}a{color:#0b756a}
 table{display:block;overflow-x:auto;border-collapse:collapse}td,th{border:1px solid #dbe2ea;padding:.5rem;text-align:start}
 li{margin-bottom:.6rem}.note{font:.9rem system-ui;border-inline-start:3px solid #0b756a;padding-inline-start:.8rem}
