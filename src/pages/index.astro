@@ -3,8 +3,12 @@ import Base from '../layouts/Base.astro'; import List from '../layouts/List.astr
 import { getCollection } from 'astro:content';
 import { categories, settings } from '../data/site';
 const all = await getCollection('articles');
+const icons: Record<string, string> = { 'technology-guides': '🛡️', 'buying-guides': '🛒', 'software-comparisons': '⚖️', 'seo-digital-marketing': '📈', 'ai-tools': '🤖' };
+const picks = ['how-to-choose-the-right-laptop', 'best-ai-writing-assistants', 'protect-online-accounts-from-hackers'].map((id) => all.find((a) => a.id === id)).filter(Boolean);
 ---
 <Base title={`${settings.siteName}: technology, software and SEO guides`} description="Practical technology guides, buying advice, software comparisons, AI tools and SEO.">
-<div class="hero"><h1>Technology guides you can act on</h1><p>Clear buying advice, software comparisons, AI tools and SEO.</p></div>
-{Object.entries(categories).map(([k, [n]]) => <section><div class="sec"><h2>{n}</h2><a href={`/category/${k}/`}>View all →</a></div><List items={all.filter((a) => a.data.category === k)} /></section>)}
+<div class="hero"><span class="eyebrow">✨ {all.length} practical guides</span><h1>Make <em>smarter</em> tech choices</h1><p>Clear buying advice, software comparisons, AI tools and SEO, without the jargon.</p>
+<div class="chips">{Object.entries(categories).map(([k, [n]]) => <a href={`#${k}`}>{icons[k]} {n}</a>)}</div></div>
+<div class="sec"><h2>🔥 Start here</h2></div><List items={picks} />
+{Object.entries(categories).map(([k, [n, desc]]) => <section id={k} class={k}><div class="sec"><div><h2>{icons[k]} {n}</h2><p>{desc}</p></div><a href={`/category/${k}/`}>View all →</a></div><List items={all.filter((a) => a.data.category === k)} /></section>)}
 </Base>

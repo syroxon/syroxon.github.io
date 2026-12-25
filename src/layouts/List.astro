@@ -3,7 +3,7 @@ import { categories } from '../data/site';
 const { items } = Astro.props;
 ---
 <div class="cards">{items.map((a) => (
-<a class="card" href={`/${a.id}/`}>
-  {a.data.image ? <img src={a.data.image} alt="" loading="lazy" width="1200" height="630"> : <span class="ph">{categories[a.data.category][0]}</span>}
-  <h3>{a.data.title}</h3><p>{a.data.description}</p>
+<a class={`card ${a.data.category}`} href={`/${a.id}/`}>
+  <div class="pic">{a.data.image ? <img src={a.data.image} alt="" loading="lazy" width="1200" height="630"> : <span class="ph">{categories[a.data.category][0]}</span>}</div>
+  <span class="tag">{categories[a.data.category][0]}</span><h3>{a.data.title}</h3><p>{a.data.description}</p><span class="more">Read guide →</span>
 </a>))}</div>

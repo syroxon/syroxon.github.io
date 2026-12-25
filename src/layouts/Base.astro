@@ -15,7 +15,7 @@ const t = { ga4: s.ga4, clarity: s.clarity, ads: s.adsEnabled ? s.adsenseClient 
 <link rel="alternate" type="application/rss+xml" href="/rss.xml">
 <script type="application/ld+json" is:inline set:html={ld}></script>
 </head><body>
-<header><a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36">{s.siteName}</a><nav>{Object.entries(categories).map(([k, [n]]) => <a href={`/category/${k}/`}>{n}</a>)}</nav></header>
+<header class="top"><div class="bar"><a class="brand" href="/"><img src="/favicon.svg" alt="" width="36" height="36">{s.siteName}</a><nav>{Object.entries(categories).map(([k, [n]]) => <a href={`/category/${k}/`} aria-current={Astro.url.pathname.startsWith(`/category/${k}`) ? 'page' : undefined}>{n}</a>)}</nav></div></header>
 <main><slot /></main>
 <footer><a href="/about/">About</a><a href="/contact/">Contact</a><a href="/privacy/">Privacy</a><a href="/disclosure/">Disclosure</a></footer>
 <div id="consent" hidden>We use cookies for analytics and ads. <button data-v="yes">Accept</button> <button data-v="no">Decline</button></div>
@@ -54,4 +54,24 @@ table{display:block;overflow-x:auto;border-collapse:collapse}td,th{border:1px so
 .note{font-size:.9rem;border-inline-start:3px solid #0b756a;padding-inline-start:.8rem}
 footer{border-top:1px solid #dbe2ea;margin-top:3rem}
 #consent{position:fixed;bottom:0;inset-inline:0;background:#0f1f3d;color:#fff;padding:1rem;text-align:center;font-size:.9rem}#consent[hidden]{display:none}
+.top{position:sticky;top:0;z-index:20;background:#0f1f3df2;backdrop-filter:blur(8px);box-shadow:0 4px 20px #0f1f3d33}
+.bar{max-width:72rem;margin:auto;padding:.7rem 1.25rem;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem}
+.top .brand{color:#fff}.top .brand img{border:1px solid #ffffff40;border-radius:9px}
+.top nav{display:flex;gap:.4rem;overflow-x:auto;max-width:100%;padding-bottom:2px;scrollbar-width:none;flex-wrap:nowrap}
+.top nav a{white-space:nowrap;color:#dce6f5;background:#ffffff14;border-radius:99px;padding:.3rem .85rem;font-size:.88rem;text-decoration:none;transition:.2s}
+.top nav a:hover,.top nav a[aria-current]{background:#14b8a6;color:#06172e}
+html{scroll-behavior:smooth}section{scroll-margin-top:8rem}
+.hero{position:relative;overflow:hidden;padding:4rem 1.25rem;background:linear-gradient(120deg,#0f1f3d,#1b2f6b,#0b756a,#0f1f3d);background-size:300% 300%;animation:flow 14s ease infinite}
+.hero::before,.hero::after{content:"";position:absolute;width:16rem;height:16rem;border-radius:50%;background:#14b8a640;filter:blur(50px);top:-5rem;left:-4rem;animation:float 8s ease-in-out infinite alternate}
+.hero::after{background:#ffb02055;top:auto;left:auto;bottom:-7rem;right:-4rem}
+.hero>*{position:relative;z-index:1}.hero h1 em{font-style:normal;color:#ffc94d}
+.eyebrow{display:inline-block;background:#ffffff1f;border-radius:99px;padding:.2rem .9rem;font-size:.85rem;margin-bottom:1rem}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:.6rem;margin-top:1.75rem}.chips a{background:#fff;color:#0f1f3d;border-radius:99px;padding:.45rem 1rem;text-decoration:none;font-weight:600;font-size:.9rem;transition:transform .2s}.chips a:hover{transform:translateY(-3px)}
+.technology-guides{--c:#2563eb}.buying-guides{--c:#c2560c}.software-comparisons{--c:#7c3aed}.seo-digital-marketing{--c:#0b756a}.ai-tools{--c:#be185d}
+.sec h2{border-bottom:4px solid var(--c,#ffc94d);display:inline-block;padding-bottom:.25rem}.sec p{margin:.4rem 0 0;color:#4a5872;font-size:.95rem}
+.pic{overflow:hidden}.card img{display:block;transition:transform .4s}.card:hover img{transform:scale(1.06)}.card:hover{border-color:var(--c)}
+.tag{align-self:flex-start;margin:.9rem 1rem 0;font-size:.75rem;font-weight:700;color:var(--c)}.card h3{margin-top:.3rem}.more{margin:auto 1rem 1rem;color:var(--c);font-weight:700;font-size:.9rem}
+footer{max-width:none;margin-top:4rem;background:#0f1f3d;justify-content:center;padding:2rem 1.25rem}footer a{color:#dce6f5}
+@keyframes flow{50%{background-position:100% 50%}}@keyframes float{to{transform:translate(3rem,2rem) scale(1.2)}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
